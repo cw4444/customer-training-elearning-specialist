@@ -80,7 +80,17 @@ export function Dashboard() {
         <div className="hero-card">
           <div className="hero-orb hero-orb-one" />
           <div className="hero-orb hero-orb-two" />
-          <div className="eyebrow">Customer Training & E-Learning Specialist Demo</div>
+          <div className="brand-row">
+            <div className="wordmark">
+              <span className="wordmark-mark">E</span>
+              <div>
+                <div className="wordmark-name">EnableLoop</div>
+                <div className="wordmark-tag">Customer education, sharpened.</div>
+              </div>
+            </div>
+            <div className="brand-chip">MIT licensed</div>
+          </div>
+          <div className="eyebrow">Customer training platform</div>
           <h1>Turn product complexity into a clean learning engine.</h1>
           <p className="lede">
             A premium SaaS training hub for onboarding, academy content, role-based paths, live enablement,
@@ -183,9 +193,9 @@ export function Dashboard() {
           </div>
 
           <div className="workflow-list">
-            <WorkflowCard number="01" title="Welcome + product orientation" copy={journey[0]} badge="2 modules" tone="good" />
-            <WorkflowCard number="02" title="Core workflows" copy={journey[1]} badge="4 lessons" tone="info" />
-            <WorkflowCard number="03" title="Integrations + API basics" copy={journey[2]} badge="Needs review" tone="warn" />
+            <WorkflowCard number="01" title="Welcome + product orientation" copy={journey[0]} badge="2 modules" tone="good" lane="foundation" />
+            <WorkflowCard number="02" title="Core workflows" copy={journey[1]} badge="4 lessons" tone="info" lane="workflow" />
+            <WorkflowCard number="03" title="Integrations + API basics" copy={journey[2]} badge="Needs review" tone="warn" lane="integration" />
           </div>
 
           <div className="faint-rule" />
@@ -217,13 +227,28 @@ export function Dashboard() {
             <MiniCard title="Live training session panel" copy="Agenda, attendance, Q&A, and follow-up actions for the next session." />
             <MiniCard title="Recorded learning" copy="Loom-style clips, searchable playbooks, and recap links for each milestone." />
             <MiniCard title="On-site enablement" copy="Workshop outline, checklist, and stakeholder brief for in-person rollout days." />
-            <div className="card">
-              <div className="card-title">AI content assistant mock</div>
-              <div className="card-copy">Placeholder for API key, model selection, and draft generation prompt.</div>
+            <div className="copilot-card">
+              <div className="copilot-glow" />
+              <div className="copilot-top">
+                <div>
+                  <div className="kicker">AI copilot</div>
+                  <div className="card-title">Draft lesson assets in seconds</div>
+                </div>
+                <span className="badge good">Ready for API key</span>
+              </div>
+              <div className="copilot-grid">
+                <div className="copilot-pane">
+                  <div className="small-copy">Model</div>
+                  <div className="copilot-value">training-content-assistant</div>
+                </div>
+                <div className="copilot-pane">
+                  <div className="small-copy">API key</div>
+                  <div className="copilot-value">sk-••••••••••••••••</div>
+                </div>
+              </div>
               <div className="code">
-                <div>API key: sk-••••••••••••••••</div>
-                <div>Model: training-content-assistant</div>
                 <div>Prompt: "Turn this workflow into a 5-minute lesson, a checklist, and 3 common mistakes."</div>
+                <div>Output: lesson outline, facilitator notes, customer handout, quiz prompts.</div>
               </div>
             </div>
           </div>
@@ -304,16 +329,18 @@ function WorkflowCard({
   title,
   copy,
   badge,
-  tone
+  tone,
+  lane
 }: {
   number: string;
   title: string;
   copy: string;
   badge: string;
   tone: "good" | "warn" | "info";
+  lane: "foundation" | "workflow" | "integration";
 }) {
   return (
-    <div className="workflow-card">
+    <div className={`workflow-card lane-${lane}`}>
       <div className="node">{number}</div>
       <div>
         <div className="card-title">{title}</div>
