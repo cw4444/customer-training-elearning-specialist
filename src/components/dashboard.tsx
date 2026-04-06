@@ -41,6 +41,19 @@ const metrics = [
   { value: "18 min", label: "avg. time to first workflow activation" }
 ];
 
+const adoptionSeries = [
+  { label: "Wk 1", value: 34 },
+  { label: "Wk 2", value: 52 },
+  { label: "Wk 3", value: 68 },
+  { label: "Wk 4", value: 78 }
+];
+
+const academySignals = [
+  { label: "Feature activation", value: "78%", tone: "good" as const },
+  { label: "Session attendance", value: "24/30", tone: "info" as const },
+  { label: "Ticket deflection", value: "41%", tone: "warn" as const }
+];
+
 const moduleStates = ["All", "Recorded", "Live", "On-site"] as const;
 
 export function Dashboard() {
@@ -80,13 +93,40 @@ export function Dashboard() {
             <button className="button">Launch training academy</button>
             <button className="button secondary">Preview onboarding journey</button>
           </div>
-          <div className="hero-metrics">
-            {metrics.map((metric) => (
-              <div className="metric" key={metric.label}>
-                <div className="value">{metric.value}</div>
-                <div className="label">{metric.label}</div>
+          <div className="hero-grid">
+            <div className="hero-metrics">
+              {metrics.map((metric) => (
+                <div className="metric" key={metric.label}>
+                  <div className="value">{metric.value}</div>
+                  <div className="label">{metric.label}</div>
+                </div>
+              ))}
+            </div>
+            <div className="hero-visual">
+              <div className="hero-visual-top">
+                <div>
+                  <div className="kicker">Adoption pulse</div>
+                  <div className="big">Momentum curve</div>
+                </div>
+                <span className="badge good">Healthy</span>
               </div>
-            ))}
+              <div className="chart" aria-label="Adoption chart">
+                {adoptionSeries.map((point) => (
+                  <div className="bar-wrap" key={point.label}>
+                    <span className="bar" style={{ height: `${point.value}%` }} />
+                    <span className="bar-label">{point.label}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="signal-row">
+                {academySignals.map((signal) => (
+                  <div className="signal" key={signal.label}>
+                    <span className={`badge ${signal.tone}`}>{signal.value}</span>
+                    <span>{signal.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
@@ -132,10 +172,13 @@ export function Dashboard() {
               <div className="kicker">Selected role</div>
               <div className="big">{role}</div>
             </div>
-            <div className="journey-stream">
-              <span />
-              <span />
-              <span />
+            <div className="journey-meta">
+              <span className="badge info">3 modules</span>
+              <div className="journey-stream">
+                <span />
+                <span />
+                <span />
+              </div>
             </div>
           </div>
 
@@ -207,9 +250,17 @@ export function Dashboard() {
 
           <div className="faint-rule" />
 
-          <div className="card">
+          <div className="metric-block">
             <div className="card-title">Adoption Metrics</div>
             <div className="card-copy">Track content completion, session attendance, feature activation, and ticket deflection.</div>
+            <div className="metric-radar">
+              <div className="radar-core">
+                <span>78%</span>
+                <small>core activation</small>
+              </div>
+              <div className="radar-ring radar-one" />
+              <div className="radar-ring radar-two" />
+            </div>
             <div className="progress">
               <span style={{ width: "78%" }} />
             </div>
