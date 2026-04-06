@@ -1,4 +1,4 @@
-# Customer Training SaaS Demo
+# EnableLoop
 
 This is a polished demo app for a Customer Training & E-Learning Specialist concept.
 
