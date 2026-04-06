@@ -65,6 +65,8 @@ export function Dashboard() {
       <div className="grid-noise" />
       <section className="hero">
         <div className="hero-card">
+          <div className="hero-orb hero-orb-one" />
+          <div className="hero-orb hero-orb-two" />
           <div className="eyebrow">Customer Training & E-Learning Specialist Demo</div>
           <h1>Turn product complexity into a clean learning engine.</h1>
           <p className="lede">
@@ -125,6 +127,18 @@ export function Dashboard() {
             ))}
           </div>
 
+          <div className="journey-banner">
+            <div>
+              <div className="kicker">Selected role</div>
+              <div className="big">{role}</div>
+            </div>
+            <div className="journey-stream">
+              <span />
+              <span />
+              <span />
+            </div>
+          </div>
+
           <div className="workflow-list">
             <WorkflowCard number="01" title="Welcome + product orientation" copy={journey[0]} badge="2 modules" tone="good" />
             <WorkflowCard number="02" title="Core workflows" copy={journey[1]} badge="4 lessons" tone="info" />
@@ -146,6 +160,14 @@ export function Dashboard() {
                 {state}
               </button>
             ))}
+          </div>
+
+          <div className="stack-glance">
+            <div>
+              <div className="kicker">Current filter</div>
+              <div className="big">{moduleState}</div>
+            </div>
+            <div className="small-copy">The library shifts by channel without losing the structure of the academy.</div>
           </div>
 
           <div className="cards">
